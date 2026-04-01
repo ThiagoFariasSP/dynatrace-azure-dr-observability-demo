@@ -1,17 +1,12 @@
 from __future__ import annotations
 
 from dr_observability.checks.mock_dr_check import MockDRCheck
+from dr_observability.exporters.console import export_to_console
 
 
 def main() -> None:
     result = MockDRCheck().run()
-
-    print(f"check_name={result.name}")
-    print(f"ok={result.ok}")
-    print(f"message={result.message}")
-
-    for key, value in result.metrics.items():
-        print(f"metric.{key}={value}")
+    export_to_console(result)
 
 
 if __name__ == "__main__":
